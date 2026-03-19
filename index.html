@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TAP BLITZ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700;900&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --panel: #12121a;
+    --accent: #ff3e6c;
+    --accent2: #00e5ff;
+    --accent3: #ffe600;
+    --accent4: #7c4dff;
+    --text: #f0f0f8;
+    --dim: #4a4a6a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  #bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; flex-direction: column; align-items: center; }
+  .screen.active { display: flex; }
+
+  /* ── START SCREEN ── */
+  #start-screen {
+    justify-content: center;
+    min-height: 100vh;
+    gap: 0;
+    padding: 40px 24px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 20vw, 96px);
+    letter-spacing: 6px;
+    line-height: 0.9;
+    text-align: center;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(255,62,108,0.5));
+    animation: pulse-logo 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-logo {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(255,62,108,0.5)); }
+    50% { filter: drop-shadow(0 0 60px rgba(0,229,255,0.7)); }
+  }
+
+  .tagline {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 48px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 32px;
+  }
+
+  .mode-card {
+    background: var(--panel);
+    border: 2px solid var(--dim);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .mode-card.selected { border-color: var(--accent2); }
+  .mode-card.selected::before { opacity: 0.08; background: var(--accent2); }
+
+  .mode-emoji { font-size: 32px; display: block; margin-bottom: 6px; }
+  .mode-name { font-family: 'Bebas Neue'; font-size: 22px; letter-spacing: 2px; }
+  .mode-desc { font-size: 12px; color: var(--dim); margin-top: 4px; font-weight: 700; letter-spacing: 1px; }
+
+  .start-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), #ff6b35);
+    border: none;
+    border-radius: 16px;
+    padding: 20px;
+    font-family: 'Bebas Neue';
+    font-size: 32px;
+    letter-spacing: 4px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.1s;
+    box-shadow: 0 8px 32px rgba(255,62,108,0.4);
+  }
+  .start-btn:active { transform: scale(0.97); filter: brightness(0.9); }
+
+  .best-score-display {
+    margin-top: 20px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    font-weight: 700;
+  }
+  .best-score-display span { color: var(--accent3); }
+
+  /* ── GAME SCREEN ── */
+  #game-screen {
+    min-height: 100vh;
+    padding: 0;
+    flex-direction: column;
+  }
+
+  #hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 8px;
+    width: 100%;
+  }
+
+  .hud-block { text-align: center; }
+  .hud-label { font-size: 11px; letter-spacing: 2px; color: var(--dim); font-weight: 700; text-transform: uppercase; }
+  .hud-value { font-family: 'Bebas Neue'; font-size: 38px; letter-spacing: 2px; line-height: 1; }
+  #score-val { color: var(--accent2); }
+  #combo-val { color: var(--accent3); }
+  #lives-val { color: var(--accent); }
+
+  #timer-bar-wrap {
+    width: 100%;
+    padding: 0 20px 8px;
+  }
+  #timer-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: var(--panel);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  #timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 3px;
+    transition: width 0.1s linear;
+    width: 100%;
+  }
+
+  #grid-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px 16px;
+    width: 100%;
+  }
+
+  #grid {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .tile {
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(28px, 8vw, 40px);
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.1s;
+    position: relative;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .tile:active { transform: scale(0.88); }
+
+  .tile.target {
+    animation: target-pulse 0.6s ease-in-out infinite;
+    border-color: rgba(255,255,255,0.4);
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+  }
+
+  @keyframes target-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+    50% { box-shadow: 0 0 40px rgba(255,255,255,0.5); }
+  }
+
+  .tile.hit {
+    animation: tile-hit 0.25s forwards;
+  }
+  @keyframes tile-hit {
+    0% { transform: scale(1.2); filter: brightness(2); }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  .tile.wrong {
+    animation: tile-wrong 0.3s forwards;
+  }
+  @keyframes tile-wrong {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); filter: brightness(0.5) sepia(1) hue-rotate(-30deg); }
+    75% { transform: translateX(8px); }
+  }
+
+  /* Tile colors */
+  .t-red    { background: linear-gradient(135deg, #ff3e6c, #c0003c); }
+  .t-blue   { background: linear-gradient(135deg, #00b4ff, #005aff); }
+  .t-green  { background: linear-gradient(135deg, #00e676, #009624); }
+  .t-yellow { background: linear-gradient(135deg, #ffe600, #ff9500); }
+  .t-purple { background: linear-gradient(135deg, #e040fb, #7c4dff); }
+  .t-orange { background: linear-gradient(135deg, #ff6d00, #ff3d00); }
+
+  /* ── TARGET BAR ── */
+  #target-bar {
+    padding: 8px 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  #target-label { font-size: 12px; letter-spacing: 2px; color: var(--dim); font-weight: 700; flex-shrink: 0; }
+  #target-display {
+    font-size: 32px !important;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    aspect-ratio: unset !important;
+    border-radius: 14px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.4);
+    flex-shrink: 0;
+    cursor: default;
+    animation: target-bounce 0.5s ease infinite alternate;
+  }
+  #target-display.t-red    { background: linear-gradient(135deg, #ff3e6c, #c0003c); }
+  #target-display.t-blue   { background: linear-gradient(135deg, #00b4ff, #005aff); }
+  #target-display.t-green  { background: linear-gradient(135deg, #00e676, #009624); }
+  #target-display.t-yellow { background: linear-gradient(135deg, #ffe600, #ff9500); }
+  #target-display.t-purple { background: linear-gradient(135deg, #e040fb, #7c4dff); }
+  #target-display.t-orange { background: linear-gradient(135deg, #ff6d00, #ff3d00); }
+  @keyframes target-bounce {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+
+  .instruction-text {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--dim);
+  }
+
+  /* ── SCORE POP ── */
+  .score-pop {
+    position: fixed;
+    font-family: 'Bebas Neue';
+    font-size: 40px;
+    letter-spacing: 3px;
+    pointer-events: none;
+    z-index: 100;
+    animation: score-float 0.8s forwards;
+  }
+  @keyframes score-float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-80px) scale(0.6); opacity: 0; }
+  }
+
+  /* ── GAME OVER SCREEN ── */
+  #over-screen {
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 24px;
+    gap: 20px;
+  }
+
+  .over-title {
+    font-family: 'Bebas Neue';
+    font-size: 72px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 20px rgba(255,62,108,0.6));
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .result-card {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .result-label { font-size: 11px; letter-spacing: 2px; color: var(--dim); font-weight: 700; }
+  .result-value { font-family: 'Bebas Neue'; font-size: 48px; letter-spacing: 2px; }
+
+  .new-best {
+    background: linear-gradient(135deg, rgba(255,230,0,0.15), rgba(255,149,0,0.15));
+    border-color: var(--accent3) !important;
+  }
+  .new-best .result-value { color: var(--accent3); }
+  .new-best-badge {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    background: rgba(255,230,0,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .btn-row { display: flex; gap: 12px; width: 100%; }
+  .btn-secondary {
+    flex: 1;
+    background: var(--panel);
+    border: 2px solid var(--dim);
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'Bebas Neue';
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-secondary:active { border-color: var(--accent2); }
+
+  .btn-primary {
+    flex: 2;
+    background: linear-gradient(135deg, var(--accent), #ff6b35);
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'Bebas Neue';
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255,62,108,0.4);
+    transition: transform 0.1s;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  /* ── FLASH OVERLAY ── */
+  #flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+  }
+  #flash.flash-red { animation: flash-anim 0.3s forwards; background: rgba(255,0,50,0.3); }
+  #flash.flash-good { animation: flash-anim 0.2s forwards; background: rgba(0,229,255,0.15); }
+  @keyframes flash-anim { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* ── COMBO BANNER ── */
+  #combo-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-family: 'Bebas Neue';
+    font-size: 80px;
+    letter-spacing: 4px;
+    color: var(--accent3);
+    pointer-events: none;
+    z-index: 60;
+    text-shadow: 0 0 40px rgba(255,230,0,0.8);
+    white-space: nowrap;
+  }
+  #combo-banner.show {
+    animation: combo-pop 0.6s forwards;
+  }
+  @keyframes combo-pop {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(-5deg); opacity: 1; }
+    30% { transform: translate(-50%, -50%) scale(1.1) rotate(2deg); }
+    60% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) scale(0.8) rotate(0deg); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="bg-grid"></div>
+<div id="flash"></div>
+<div id="combo-banner"></div>
+
+<div id="app">
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="logo">TAP<br>BLITZ</div>
+    <div class="tagline">点对的就赢</div>
+
+    <div class="mode-grid">
+      <div class="mode-card selected" data-mode="normal" onclick="selectMode(this,'normal')">
+        <span class="mode-emoji">⚡</span>
+        <div class="mode-name">BLITZ</div>
+        <div class="mode-desc">30秒 · 标准</div>
+      </div>
+      <div class="mode-card" data-mode="hard" onclick="selectMode(this,'hard')">
+        <span class="mode-emoji">🔥</span>
+        <div class="mode-name">地狱</div>
+        <div class="mode-desc">20秒 · 高速</div>
+      </div>
+      <div class="mode-card" data-mode="zen" onclick="selectMode(this,'zen')">
+        <span class="mode-emoji">♾️</span>
+        <div class="mode-name">无限</div>
+        <div class="mode-desc">3条命 · 无限时</div>
+      </div>
+      <div class="mode-card" data-mode="memory" onclick="selectMode(this,'memory')">
+        <span class="mode-emoji">🧠</span>
+        <div class="mode-name">记忆</div>
+        <div class="mode-desc">快闪 · 考眼力</div>
+      </div>
+    </div>
+
+    <button class="start-btn" onclick="startGame()">开始游戏</button>
+    <div class="best-score-display">最高分 &nbsp;<span id="best-display">0</span></div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div id="hud">
+      <div class="hud-block">
+        <div class="hud-label">分数</div>
+        <div class="hud-value" id="score-val">0</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">连击</div>
+        <div class="hud-value" id="combo-val">x1</div>
+      </div>
+      <div class="hud-block" id="lives-block">
+        <div class="hud-label">命</div>
+        <div class="hud-value" id="lives-val">♥♥♥</div>
+      </div>
+      <div class="hud-block" id="timer-block">
+        <div class="hud-label">时间</div>
+        <div class="hud-value" id="timer-val">30</div>
+      </div>
+    </div>
+    <div id="timer-bar-wrap">
+      <div id="timer-bar-bg"><div id="timer-bar"></div></div>
+    </div>
+
+    <div id="target-bar">
+      <div id="target-label">点击</div>
+      <div id="target-display"></div>
+      <div class="instruction-text" id="instruction-text">找到并点击它！</div>
+    </div>
+
+    <div id="grid-container">
+      <div id="grid"></div>
+    </div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="over-screen" class="screen">
+    <div class="over-title">GAME<br>OVER</div>
+    <div class="result-grid">
+      <div class="result-card" id="final-score-card">
+        <div class="result-label">最终得分</div>
+        <div class="result-value" id="final-score">0</div>
+      </div>
+      <div class="result-card" id="best-score-card">
+        <div class="result-label">最高纪录</div>
+        <div class="result-value" id="final-best">0</div>
+        <div id="new-best-badge" style="display:none" class="new-best-badge">NEW BEST!</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">最大连击</div>
+        <div class="result-value" id="final-combo" style="color:var(--accent3)">0</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">总命中</div>
+        <div class="result-value" id="final-hits" style="color:var(--accent2)">0</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goHome()">主页</button>
+      <button class="btn-primary" onclick="restartGame()">再来一次</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── STATE ──
+const EMOJIS = [
+  {e:'🍎',c:'t-red'},{e:'🫐',c:'t-blue'},{e:'🌿',c:'t-green'},
+  {e:'⭐',c:'t-yellow'},{e:'💜',c:'t-purple'},{e:'🔥',c:'t-orange'},
+  {e:'🐸',c:'t-green'},{e:'🦊',c:'t-orange'},{e:'🐬',c:'t-blue'},
+  {e:'🌙',c:'t-purple'},{e:'⚡',c:'t-yellow'},{e:'🍄',c:'t-red'},
+];
+
+let mode = 'normal';
+let score = 0, combo = 1, maxCombo = 1, hits = 0, lives = 3;
+let timeLeft = 30, maxTime = 30;
+let targetEmoji = '', targetClass = '';
+let timerInterval = null;
+let gameActive = false;
+let bestScores = JSON.parse(localStorage.getItem('tapblitz_best') || '{}');
+
+// ── GRID CONFIG by mode ──
+const GRID_CONFIGS = {
+  normal: { cols: 4, count: 12, speed: 2200 },
+  hard:   { cols: 4, count: 16, speed: 1400 },
+  zen:    { cols: 3, count: 9,  speed: 2500 },
+  memory: { cols: 4, count: 12, speed: 1000 },
+};
+
+// ── UI HELPERS ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function flash(type) {
+  const el = document.getElementById('flash');
+  el.className = '';
+  void el.offsetWidth;
+  el.className = type === 'bad' ? 'flash-red' : 'flash-good';
+}
+
+function showComboBanner(n) {
+  if (n < 3) return;
+  const el = document.getElementById('combo-banner');
+  const labels = {3:'TRIPLE!', 5:'PENTA!', 7:'ULTRA!', 10:'LEGENDARY!', 15:'GOD MODE!'};
+  const label = Object.entries(labels).reverse().find(([k]) => n >= +k);
+  if (!label) return;
+  el.textContent = label[1];
+  el.className = '';
+  void el.offsetWidth;
+  el.className = 'show';
+}
+
+function spawnScorePop(pts, x, y) {
+  const el = document.createElement('div');
+  el.className = 'score-pop';
+  el.textContent = '+' + pts;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  el.style.color = combo >= 5 ? 'var(--accent3)' : combo >= 3 ? 'var(--accent2)' : 'white';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 800);
+}
+
+function selectMode(el, m) {
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  mode = m;
+  updateBestDisplay();
+}
+
+function updateBestDisplay() {
+  const key = mode;
+  document.getElementById('best-display').textContent = bestScores[key] || 0;
+}
+
+// ── GAME LOGIC ──
+function startGame() {
+  const cfg = GRID_CONFIGS[mode];
+  score = 0; combo = 1; maxCombo = 1; hits = 0;
+  lives = mode === 'zen' ? 3 : 99;
+
+  if (mode === 'zen') {
+    timeLeft = null;
+    document.getElementById('timer-block').style.display = 'none';
+    document.getElementById('lives-block').style.display = 'block';
+    document.getElementById('timer-bar-wrap').style.display = 'none';
+  } else {
+    timeLeft = mode === 'hard' ? 20 : 30;
+    maxTime = timeLeft;
+    document.getElementById('timer-block').style.display = 'block';
+    document.getElementById('lives-block').style.display = 'none';
+    document.getElementById('timer-bar-wrap').style.display = 'block';
+  }
+
+  updateHUD();
+  showScreen('game-screen');
+  buildGrid();
+  gameActive = true;
+  pickTarget();
+
+  if (mode !== 'zen') {
+    timerInterval = setInterval(tick, 100);
+  }
+}
+
+function tick() {
+  timeLeft -= 0.1;
+  if (timeLeft <= 0) {
+    timeLeft = 0;
+    endGame();
+    return;
+  }
+  document.getElementById('timer-val').textContent = Math.ceil(timeLeft);
+  document.getElementById('timer-bar').style.width = (timeLeft / maxTime * 100) + '%';
+  if (timeLeft <= 5) {
+    document.getElementById('timer-bar').style.background = 'var(--accent)';
+  }
+}
+
+function buildGrid() {
+  const cfg = GRID_CONFIGS[mode];
+  const grid = document.getElementById('grid');
+  grid.style.gridTemplateColumns = `repeat(${cfg.cols}, 1fr)`;
+  grid.innerHTML = '';
+  for (let i = 0; i < cfg.count; i++) {
+    const t = createTile();
+    grid.appendChild(t);
+  }
+}
+
+function createTile() {
+  const idx = Math.floor(Math.random() * EMOJIS.length);
+  const em = EMOJIS[idx];
+  const tile = document.createElement('div');
+  tile.className = `tile ${em.c}`;
+  tile.textContent = em.e;
+  tile.dataset.emoji = em.e;
+  tile.dataset.cls = em.c;
+  tile.addEventListener('click', onTileTap);
+  tile.addEventListener('touchstart', onTileTap, {passive: true});
+  return tile;
+}
+
+function pickTarget() {
+  if (!gameActive) return;
+  const cfg = GRID_CONFIGS[mode];
+  const tiles = document.querySelectorAll('.tile');
+  if (!tiles.length) return;
+
+  // Remove old target highlight
+  tiles.forEach(t => t.classList.remove('target'));
+
+  // Pick a random tile to be the target
+  const randomTile = tiles[Math.floor(Math.random() * tiles.length)];
+  targetEmoji = randomTile.dataset.emoji;
+  targetClass = randomTile.dataset.cls;
+
+  // Highlight ALL tiles with this emoji
+  tiles.forEach(t => {
+    if (t.dataset.emoji === targetEmoji) t.classList.add('target');
+  });
+
+  const td = document.getElementById('target-display');
+  // Remove old color classes, add new one — never wipe ID-based styles
+  td.classList.remove('t-red','t-blue','t-green','t-yellow','t-purple','t-orange');
+  td.classList.add(targetClass);
+  td.textContent = targetEmoji;
+
+  // Memory mode: hide tiles briefly
+  if (mode === 'memory') {
+    setTimeout(() => {
+      tiles.forEach(t => { t.classList.remove('target'); t.style.filter = 'brightness(0.3)'; });
+    }, cfg.speed * 0.6);
+  }
+}
+
+function onTileTap(e) {
+  if (!gameActive) return;
+  if (e.type === 'touchstart' && e.cancelable) e.preventDefault();
+  const tile = e.currentTarget;
+  if (tile.classList.contains('hit') || tile.classList.contains('wrong')) return;
+
+  if (mode === 'memory') tile.style.filter = '';
+
+  const rect = tile.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top;
+
+  if (tile.dataset.emoji === targetEmoji) {
+    // Correct!
+    tile.classList.add('hit');
+    hits++;
+    const pts = 10 * combo;
+    score += pts;
+    spawnScorePop(pts, cx, cy);
+    flash('good');
+
+    combo++;
+    if (combo > maxCombo) maxCombo = combo;
+    showComboBanner(combo);
+    updateHUD();
+
+    // Replace tile after anim
+    setTimeout(() => replaceTile(tile), 250);
+    setTimeout(() => pickTarget(), 300);
+
+    // Time bonus in timed modes
+    if (mode === 'hard' && timeLeft !== null) timeLeft = Math.min(maxTime, timeLeft + 0.3);
+
+  } else {
+    // Wrong!
+    tile.classList.add('wrong');
+    flash('bad');
+    combo = 1;
+
+    if (mode === 'zen') {
+      lives--;
+      updateHUD();
+      if (lives <= 0) { endGame(); return; }
+    } else {
+      if (timeLeft !== null) timeLeft = Math.max(0, timeLeft - 2);
+    }
+
+    setTimeout(() => tile.classList.remove('wrong'), 300);
+  }
+}
+
+function replaceTile(old) {
+  const newTile = createTile();
+  old.replaceWith(newTile);
+  // Re-highlight targets
+  const tiles = document.querySelectorAll('.tile');
+  tiles.forEach(t => {
+    t.classList.remove('target');
+    if (t.dataset.emoji === targetEmoji) t.classList.add('target');
+  });
+}
+
+function updateHUD() {
+  document.getElementById('score-val').textContent = score;
+  document.getElementById('combo-val').textContent = 'x' + combo;
+  if (mode === 'zen') {
+    const hearts = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
+    document.getElementById('lives-val').textContent = hearts;
+  }
+}
+
+function endGame() {
+  gameActive = false;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+  const key = mode;
+  const isNew = score > (bestScores[key] || 0);
+  if (isNew) bestScores[key] = score;
+  localStorage.setItem('tapblitz_best', JSON.stringify(bestScores));
+
+  document.getElementById('final-score').textContent = score;
+  document.getElementById('final-best').textContent = bestScores[key] || 0;
+  document.getElementById('final-combo').textContent = 'x' + maxCombo;
+  document.getElementById('final-hits').textContent = hits;
+
+  const bestCard = document.getElementById('best-score-card');
+  const badge = document.getElementById('new-best-badge');
+  if (isNew) {
+    bestCard.classList.add('new-best');
+    badge.style.display = 'inline-block';
+  } else {
+    bestCard.classList.remove('new-best');
+    badge.style.display = 'none';
+  }
+
+  showScreen('over-screen');
+}
+
+function goHome() {
+  showScreen('start-screen');
+  updateBestDisplay();
+}
+
+function restartGame() {
+  startGame();
+}
+
+// Init
+updateBestDisplay();
+</script>
+</body>
+</html>

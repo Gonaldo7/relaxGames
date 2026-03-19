@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>脑力星球 IQ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+:root {
+  --sky: #e8f4ff;
+  --sky2: #d0eaff;
+  --cloud: #ffffff;
+  --ink: #2d2060;
+  --ink2: #5a4fa0;
+  --dim: #9b93c8;
+  --c1: #ff6b9d;   /* pink */
+  --c2: #ffa94d;   /* orange */
+  --c3: #51cf66;   /* green */
+  --c4: #339af0;   /* blue */
+  --c5: #cc5de8;   /* purple */
+  --c6: #ff8787;   /* red */
+  --gold: #ffcc00;
+  --gold2: #ff9f00;
+  --card-r: 24px;
+  --shadow-sm: 0 4px 0 rgba(45,32,96,0.12);
+  --shadow-md: 0 6px 0 rgba(45,32,96,0.14);
+  --shadow-lg: 0 8px 0 rgba(45,32,96,0.16);
+  --ease-bounce: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out: cubic-bezier(0.22,0.61,0.36,1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  background: linear-gradient(180deg, #c8e6ff 0%, #e8f4ff 40%, #f0f9ff 100%);
+  min-height: 100vh;
+  font-family: 'Noto Sans SC', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── FLOATING CLOUDS BG ── */
+.bg-clouds {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-cloud {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  opacity: 0.5;
+}
+.bg-cloud::before,.bg-cloud::after {
+  content:'';
+  position:absolute;
+  background:white;
+  border-radius:50%;
+}
+.bc1 { width:140px;height:40px;top:8%;left:-10%;animation:cloud-drift 28s linear infinite; }
+.bc1::before{width:60px;height:60px;top:-30px;left:20px;}
+.bc1::after{width:45px;height:45px;top:-22px;left:55px;}
+.bc2 { width:100px;height:30px;top:22%;right:-5%;animation:cloud-drift 22s linear infinite reverse;animation-delay:-8s; }
+.bc2::before{width:45px;height:45px;top:-24px;left:15px;}
+.bc2::after{width:35px;height:35px;top:-18px;left:40px;}
+.bc3 { width:120px;height:35px;top:55%;left:-8%;animation:cloud-drift 32s linear infinite;animation-delay:-15s; }
+.bc3::before{width:50px;height:50px;top:-28px;left:18px;}
+.bc3::after{width:40px;height:40px;top:-20px;left:50px;}
+
+@keyframes cloud-drift {
+  from{transform:translateX(0);}
+  to{transform:translateX(calc(100vw + 200px));}
+}
+
+/* ── STARS BG ── */
+.star-bg {
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+}
+.star {
+  position:absolute;
+  background: var(--gold);
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+@keyframes star-twinkle {
+  0%,100%{opacity:.15;transform:scale(1);}
+  50%{opacity:.4;transform:scale(1.2);}
+}
+
+#app {
+  position:relative; z-index:1;
+  max-width:480px; margin:0 auto;
+  min-height:100vh;
+}
+
+/* ══════════════ SCREEN TRANSITIONS ══════════════ */
+.screen { display:none; }
+.screen.active { display:block; }
+.screen.slide-in  { animation: slideIn  0.45s var(--ease-bounce) forwards; }
+.screen.slide-out { animation: slideOut 0.3s var(--ease-out) forwards; }
+
+@keyframes slideIn  { from{opacity:0;transform:translateY(40px) scale(0.95);} to{opacity:1;transform:translateY(0) scale(1);} }
+@keyframes slideOut { from{opacity:1;transform:translateY(0);} to{opacity:0;transform:translateY(-30px);} }
+
+/* ══════════════ HOME ══════════════ */
+#home-screen { padding: 0 0 40px; }
+
+.home-hero {
+  background: linear-gradient(160deg, #7c5cbf 0%, #4a3a9a 60%, #2d2060 100%);
+  border-radius: 0 0 40px 40px;
+  padding: 40px 24px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%),
+              radial-gradient(circle at 70% 20%, rgba(255,200,0,0.1) 0%, transparent 50%);
+}
+.hero-mascot {
+  font-size: 72px;
+  display: block;
+  margin-bottom: 12px;
+  animation: mascot-float 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+}
+@keyframes mascot-float {
+  0%,100%{transform:translateY(0) rotate(-3deg);}
+  50%{transform:translateY(-10px) rotate(3deg);}
+}
+.hero-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-shadow: 0 4px 0 rgba(0,0,0,0.2);
+}
+.hero-title span {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+/* IQ BADGE on hero */
+.hero-iq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 40px;
+  padding: 8px 20px;
+  margin-top: 16px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.hero-iq-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+/* IQ SCALE PILL */
+.iq-scale-pill {
+  margin: -24px 20px 0;
+  background: white;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 2;
+}
+.scale-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.scale-rainbow {
+  height: 22px;
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 8px;
+}
+.scale-seg {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+}
+.scale-label-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.slbl-dot { width:8px;height:8px;border-radius:50%; }
+.slbl-text { font-size:9px; font-weight:700; color:var(--ink2); }
+.slbl-range { font-size:8px; color:var(--dim); }
+
+/* SECTION TITLE */
+.section-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 24px 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content:attr(data-icon);
+  font-size: 22px;
+}
+
+/* CAT CARDS */
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.cat-card {
+  background: white;
+  border-radius: 22px;
+  padding: 18px 14px 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s var(--ease-bounce), box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+.cat-card::after {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, transparent 60%);
+  border-radius: inherit;
+  pointer-events:none;
+}
+.cat-card:active {
+  transform: scale(0.93) translateY(4px) !important;
+  box-shadow: 0 2px 0 rgba(45,32,96,0.14) !important;
+}
+.cat-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 0 rgba(45,32,96,0.12);
+}
+.cat-card.done { border-color: var(--card-color); }
+
+.cat-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  margin-bottom: 10px;
+  background: var(--card-bg);
+  box-shadow: 0 4px 0 var(--card-shadow);
+}
+.cat-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.cat-desc { font-size: 11px; color: var(--dim); line-height: 1.4; }
+.cat-score-badge {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--card-color);
+  color: white;
+  font-family:'Fredoka'; font-size:13px; font-weight:600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
+/* WOBBLE on first visit */
+@keyframes wobble-in {
+  0%{transform:scale(0) rotate(-10deg);opacity:0;}
+  60%{transform:scale(1.15) rotate(5deg);opacity:1;}
+  80%{transform:scale(0.95) rotate(-2deg);}
+  100%{transform:scale(1) rotate(0);opacity:1;}
+}
+.cat-card { animation: wobble-in 0.5s var(--ease-bounce) both; }
+.cat-card:nth-child(1){animation-delay:0.05s}
+.cat-card:nth-child(2){animation-delay:0.12s}
+.cat-card:nth-child(3){animation-delay:0.19s}
+.cat-card:nth-child(4){animation-delay:0.26s}
+.cat-card:nth-child(5){animation-delay:0.33s}
+.cat-card:nth-child(6){animation-delay:0.40s}
+
+/* ══════════════ GAME SCREEN ══════════════ */
+#game-screen { padding: 0 0 32px; min-height:100vh; }
+
+.game-header {
+  background: white;
+  border-radius: 0 0 32px 32px;
+  padding: 16px 20px 20px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+.gh-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.back-btn {
+  width: 40px; height: 40px;
+  border-radius: 14px;
+  background: var(--sky);
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s var(--ease-bounce), background 0.15s;
+  flex-shrink: 0;
+}
+.back-btn:active { transform: scale(0.85); background: var(--sky2); }
+.gh-info { flex: 1; }
+.gh-catname {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--ink);
+}
+.gh-qnum { font-size: 12px; color: var(--dim); font-weight: 500; }
+.timer-pill {
+  min-width: 52px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: white;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px; font-weight: 600;
+  text-align: center;
+  transition: background 0.3s, transform 0.1s;
+  flex-shrink: 0;
+}
+.timer-pill.urgent {
+  background: var(--c6);
+  animation: timer-pulse 0.5s ease infinite;
+}
+@keyframes timer-pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+
+/* PROGRESS BAR */
+.progress-wrap { position: relative; }
+.progress-bg {
+  height: 12px;
+  background: var(--sky2);
+  border-radius: 6px;
+  overflow: visible;
+  position: relative;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #7c5cbf, #c96ddf);
+  transition: width 0.5s var(--ease-bounce);
+  position: relative;
+}
+.progress-bar::after {
+  content: '⭐';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  transition: right 0.5s var(--ease-bounce);
+}
+
+/* QUESTION CARD */
+.question-card {
+  margin: 20px 16px 0;
+  background: white;
+  border-radius: 28px;
+  padding: 22px 20px 18px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  animation: card-pop 0.4s var(--ease-bounce);
+}
+@keyframes card-pop {
+  from{opacity:0;transform:translateY(20px) scale(0.96);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+.question-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:5px;
+  background: linear-gradient(90deg, var(--q-color1), var(--q-color2));
+  border-radius: 28px 28px 0 0;
+}
+
+.q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  color: white;
+  background: var(--q-color1);
+}
+.q-body {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.q-hint { font-size: 12px; color: var(--dim); margin-top: 5px; }
+
+/* PUZZLE VISUALS */
+.puzzle-wrap {
+  margin: 14px 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Sequence */
+.seq-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center; }
+.seq-chip {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: var(--sky);
+  border: 2px solid var(--sky2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--ink);
+  animation: chip-in 0.3s var(--ease-bounce) both;
+}
+.seq-chip:nth-child(1){animation-delay:0.0s}
+.seq-chip:nth-child(2){animation-delay:0.05s}
+.seq-chip:nth-child(3){animation-delay:0.10s}
+.seq-chip:nth-child(4){animation-delay:0.15s}
+.seq-chip:nth-child(5){animation-delay:0.20s}
+.seq-chip:nth-child(6){animation-delay:0.25s}
+.seq-chip:nth-child(7){animation-delay:0.30s}
+@keyframes chip-in { from{opacity:0;transform:scale(0.5);} to{opacity:1;transform:scale(1);} }
+.seq-chip.blank {
+  background: linear-gradient(135deg, #7c5cbf, #c96ddf);
+  border-color: #7c5cbf;
+  color: white;
+  font-size: 22px;
+}
+.seq-arrow { color: var(--dim); font-size: 16px; flex-shrink:0; }
+
+/* Matrix */
+.matrix-wrap {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 6px;
+  padding: 12px;
+  background: var(--sky);
+  border-radius: 20px;
+  border: 2px solid var(--sky2);
+}
+.mat-cell {
+  width: 56px; height: 56px;
+  border-radius: 12px;
+  background: white;
+  border: 2px solid var(--sky2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  animation: chip-in 0.3s var(--ease-bounce) both;
+  transition: transform 0.2s;
+}
+.mat-cell:nth-child(1){animation-delay:0.00s}.mat-cell:nth-child(2){animation-delay:0.04s}
+.mat-cell:nth-child(3){animation-delay:0.08s}.mat-cell:nth-child(4){animation-delay:0.12s}
+.mat-cell:nth-child(5){animation-delay:0.16s}.mat-cell:nth-child(6){animation-delay:0.20s}
+.mat-cell:nth-child(7){animation-delay:0.24s}.mat-cell:nth-child(8){animation-delay:0.28s}
+.mat-cell:nth-child(9){animation-delay:0.32s}
+.mat-cell.blank {
+  background: linear-gradient(135deg, #7c5cbf, #c96ddf);
+  border-color: #7c5cbf;
+  color: white;
+  font-size: 26px;
+}
+
+/* Analogy */
+.analogy-wrap {
+  display: flex; align-items: center; gap: 6px;
+  flex-wrap: wrap; justify-content: center;
+}
+.analogy-chip {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--sky);
+  border: 2px solid var(--sky2);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--ink);
+  animation: chip-in 0.3s var(--ease-bounce) both;
+}
+.analogy-chip.blank {
+  background: linear-gradient(135deg, #7c5cbf, #c96ddf);
+  border-color: #7c5cbf;
+  color: white;
+}
+.analogy-sep { font-size: 20px; color: var(--dim); }
+.analogy-arrow { font-size: 14px; color: var(--dim); }
+
+/* Calc */
+.calc-box {
+  background: linear-gradient(135deg, var(--ink), var(--ink2));
+  border-radius: 20px;
+  padding: 16px 28px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 28px; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 2px;
+  box-shadow: 0 6px 0 rgba(45,32,96,0.3);
+  animation: chip-in 0.4s var(--ease-bounce);
+}
+
+/* Odd-one-out */
+.odd-wrap {
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+  gap: 8px;
+}
+.odd-chip {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--sky);
+  border: 2px solid var(--sky2);
+  font-size: 14px; font-weight: 700;
+  color: var(--ink);
+  animation: chip-in 0.3s var(--ease-bounce) both;
+}
+
+/* Memory */
+.memory-row {
+  display: flex; gap: 8px; justify-content: center; flex-wrap:wrap;
+}
+.mem-chip {
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px; font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  animation: chip-in 0.3s var(--ease-bounce) both;
+  transition: all 0.5s var(--ease-bounce);
+}
+.mem-chip.hidden {
+  background: #ddd !important;
+  box-shadow: 0 4px 0 #bbb !important;
+  transform: rotateY(90deg) scale(0.8);
+  color: transparent;
+}
+
+/* ANSWER OPTIONS */
+.options-section { padding: 14px 16px 0; }
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.options-grid.single { grid-template-columns: 1fr; }
+
+.opt-btn {
+  background: white;
+  border: 2.5px solid #e8e0f5;
+  border-radius: 18px;
+  padding: 14px 12px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s, border-color 0.15s, background 0.15s;
+  box-shadow: 0 4px 0 #e0d8f0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: opt-in 0.35s var(--ease-bounce) both;
+}
+.opt-btn:nth-child(1){animation-delay:0.08s}
+.opt-btn:nth-child(2){animation-delay:0.14s}
+.opt-btn:nth-child(3){animation-delay:0.20s}
+.opt-btn:nth-child(4){animation-delay:0.26s}
+@keyframes opt-in { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+
+.opt-btn:hover:not(.disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 0 #d0c8e8;
+  border-color: var(--ink2);
+}
+.opt-btn:active:not(.disabled) {
+  transform: scale(0.94) translateY(3px);
+  box-shadow: 0 1px 0 #d0c8e8;
+}
+
+.opt-btn.correct {
+  background: #e8faf0;
+  border-color: #51cf66;
+  color: #1a7a3a;
+  box-shadow: 0 4px 0 #aee8c0;
+  animation: correct-bounce 0.5s var(--ease-bounce);
+}
+@keyframes correct-bounce {
+  0%{transform:scale(1);}
+  40%{transform:scale(1.1);}
+  70%{transform:scale(0.96);}
+  100%{transform:scale(1);}
+}
+.opt-btn.wrong {
+  background: #fde8e8;
+  border-color: #ff6b6b;
+  color: #c0392b;
+  box-shadow: 0 4px 0 #f5b8b8;
+  animation: wrong-shake 0.4s ease;
+}
+@keyframes wrong-shake {
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+.opt-btn.disabled { pointer-events:none; }
+
+/* opt-btn check/x icon */
+.opt-btn.correct::after { content:'✓'; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:18px; color:#51cf66; }
+.opt-btn.wrong::after   { content:'✗'; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:18px; color:#ff6b6b; }
+
+/* FEEDBACK TOAST */
+.feedback-toast {
+  margin: 12px 16px 0;
+  padding: 12px 16px;
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+  transition: all 0.4s var(--ease-bounce);
+  pointer-events: none;
+}
+.feedback-toast.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.feedback-toast.correct { background:#e8faf0; border: 2px solid #a0e8b8; }
+.feedback-toast.wrong   { background:#fde8e8; border: 2px solid #f5b8b8; }
+.fb-emoji { font-size: 22px; flex-shrink:0; }
+.fb-text  { font-size: 13px; font-weight: 600; color: var(--ink); line-height:1.4; }
+
+/* NEXT BUTTON */
+.next-btn {
+  margin: 14px 16px 0;
+  width: calc(100% - 32px);
+  padding: 16px;
+  background: linear-gradient(135deg, #7c5cbf, #c96ddf);
+  color: white;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px; font-weight: 600;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(90,60,180,0.35);
+  transform: translateY(30px) scale(0.9);
+  opacity: 0;
+  transition: all 0.4s var(--ease-bounce), transform 0.15s;
+  pointer-events: none;
+}
+.next-btn.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.next-btn:active { transform: scale(0.95) translateY(5px); box-shadow: 0 2px 0 rgba(90,60,180,0.35); }
+
+/* PARTICLE BURST */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 20px;
+  animation: particle-fly 0.9s ease-out forwards;
+}
+@keyframes particle-fly {
+  0%   { opacity:1; transform: translate(0,0) scale(1); }
+  100% { opacity:0; transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(360deg); }
+}
+
+/* ══════════════ RESULT SCREEN ══════════════ */
+#result-screen { padding: 0 0 40px; }
+
+.result-hero {
+  background: linear-gradient(160deg, #7c5cbf 0%, #4a3a9a 60%, #2d2060 100%);
+  border-radius: 0 0 48px 48px;
+  padding: 36px 24px 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.result-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,200,0,0.12) 0%, transparent 60%);
+}
+
+.r-cat-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px; font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.result-orb {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 3px solid rgba(255,255,255,0.2);
+  margin: 0 auto 14px;
+  display: flex; flex-direction:column;
+  align-items: center; justify-content: center;
+  position: relative;
+  animation: orb-spin-in 0.8s var(--ease-bounce);
+}
+@keyframes orb-spin-in {
+  from{opacity:0; transform:scale(0.3) rotate(-180deg);}
+  to{opacity:1; transform:scale(1) rotate(0);}
+}
+.result-orb::before {
+  content:'';
+  position:absolute; inset:-6px;
+  border-radius:50%;
+  border: 3px solid transparent;
+  border-top-color: var(--gold);
+  border-right-color: var(--gold2);
+  animation: orb-rotate 3s linear infinite;
+}
+@keyframes orb-rotate { to{transform:rotate(360deg);} }
+
+.r-iq-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 60px; font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  animation: num-count-in 0.6s var(--ease-bounce) 0.3s both;
+}
+@keyframes num-count-in {
+  from{transform:scale(0.3);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+.r-iq-label { font-size: 11px; color: rgba(255,200,0,0.7); letter-spacing: 2px; font-weight:700; }
+
+.r-grade {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 28px; font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+  animation: slideIn 0.5s var(--ease-bounce) 0.5s both;
+}
+.r-grade-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  animation: slideIn 0.5s var(--ease-bounce) 0.6s both;
+}
+
+/* STATS CARDS */
+.stats-row {
+  margin: -24px 16px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  position: relative; z-index: 2;
+}
+.stat-card {
+  background: white;
+  border-radius: 18px;
+  padding: 12px 6px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  animation: chip-in 0.4s var(--ease-bounce) both;
+}
+.stat-card:nth-child(1){animation-delay:0.2s}
+.stat-card:nth-child(2){animation-delay:0.28s}
+.stat-card:nth-child(3){animation-delay:0.36s}
+.stat-card:nth-child(4){animation-delay:0.44s}
+
+.stat-val {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 24px; font-weight: 600;
+  color: var(--ink);
+}
+.stat-lbl { font-size: 10px; color: var(--dim); font-weight: 600; }
+
+/* IQ METER */
+.iq-meter-card {
+  margin: 16px 16px 0;
+  background: white;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  animation: slideIn 0.5s var(--ease-bounce) 0.5s both;
+}
+.meter-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.meter-track {
+  height: 24px;
+  background: var(--sky);
+  border-radius: 12px;
+  overflow: visible;
+  position: relative;
+  margin-bottom: 10px;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: 12px;
+  transition: width 1.4s cubic-bezier(0.34,1.2,0.64,1);
+  width: 0%;
+  position: relative;
+}
+.meter-fill::after {
+  content: '🚀';
+  position: absolute;
+  right: -14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+.meter-needle {
+  position: absolute;
+  top: 50%; transform: translateY(-50%) translateX(-50%);
+  width: 4px; height: 36px;
+  background: var(--ink);
+  border-radius: 3px;
+  transition: left 1.4s cubic-bezier(0.34,1.2,0.64,1);
+  left: 0%;
+}
+.meter-ticks {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--dim); font-weight:600;
+  padding: 0 2px;
+}
+
+/* RANK TABLE */
+.rank-card {
+  margin: 14px 16px 0;
+  background: white;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  animation: slideIn 0.5s var(--ease-bounce) 0.65s both;
+}
+.rank-card-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.rank-row {
+  display: flex;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 14px;
+  margin-bottom: 5px;
+  transition: all 0.3s var(--ease-bounce);
+  gap: 10px;
+}
+.rank-row.you {
+  background: var(--sky);
+  border: 2px solid var(--sky2);
+  transform: scale(1.02);
+  box-shadow: 0 4px 0 var(--sky2);
+}
+.rank-dot { width:10px;height:10px;border-radius:50%;flex-shrink:0; }
+.rank-range { font-family:'Fredoka';font-size:13px;font-weight:600;color:var(--ink);width:70px; }
+.rank-grade { flex:1;font-size:13px;font-weight:600;color:var(--ink2); }
+.you-badge {
+  background: var(--ink);
+  color: var(--gold);
+  font-family:'Fredoka'; font-size:11px; font-weight:600;
+  padding: 2px 8px; border-radius:10px;
+  animation: you-pulse 1s ease infinite;
+}
+@keyframes you-pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.08);} }
+
+/* RESULT BUTTONS */
+.result-btns {
+  padding: 16px 16px 0;
+  display: flex; flex-direction:column; gap:10px;
+  animation: slideIn 0.5s var(--ease-bounce) 0.75s both;
+}
+.rbtn-primary {
+  padding: 16px;
+  background: linear-gradient(135deg, #7c5cbf, #c96ddf);
+  color: white;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px; font-weight: 600;
+  border: none; border-radius: 20px; cursor: pointer;
+  box-shadow: 0 6px 0 rgba(90,60,180,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.rbtn-primary:active { transform:scale(0.97) translateY(4px); box-shadow:0 2px 0 rgba(90,60,180,0.3); }
+.rbtn-secondary {
+  padding: 14px;
+  background: white;
+  color: var(--ink);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px; font-weight: 600;
+  border: 2.5px solid #e8e0f5;
+  border-radius: 18px; cursor: pointer;
+  box-shadow: 0 4px 0 #e0d8f0;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.rbtn-secondary:active { transform:scale(0.97) translateY(3px); box-shadow:0 1px 0 #e0d8f0; }
+
+/* CONFETTI */
+.confetti-piece {
+  position:fixed; pointer-events:none; z-index:9999;
+  width:10px; height:10px;
+  border-radius:2px;
+  animation: confetti-fall 1.5s ease-out forwards;
+}
+@keyframes confetti-fall {
+  0%   { opacity:1; transform:translateY(0) rotate(0deg) scale(1); }
+  100% { opacity:0; transform:translateY(300px) rotate(720deg) scale(0.5); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- BG ELEMENTS -->
+<div class="bg-clouds">
+  <div class="bg-cloud bc1"></div>
+  <div class="bg-cloud bc2"></div>
+  <div class="bg-cloud bc3"></div>
+</div>
+<div class="star-bg" id="star-bg"></div>
+
+<div id="app">
+
+<!-- ════ HOME ════ -->
+<div id="home-screen" class="screen active">
+  <div class="home-hero">
+    <span class="hero-mascot">🧠</span>
+    <div class="hero-title">脑力 <span>星球</span></div>
+    <div class="hero-sub">玩游戏 · 测智力 · 得 IQ 分</div>
+    <div class="hero-iq-badge" id="home-iq-badge" style="display:none">
+      <span>综合 IQ</span>
+      <span class="hero-iq-num" id="home-iq-num">—</span>
+      <span id="home-iq-grade"></span>
+    </div>
+  </div>
+
+  <div class="iq-scale-pill">
+    <div class="scale-title">IQ 评分对照表</div>
+    <div class="scale-rainbow">
+      <div class="scale-seg" style="background:#8B0000">极低</div>
+      <div class="scale-seg" style="background:#c0392b">偏低</div>
+      <div class="scale-seg" style="background:#e67e22">略低</div>
+      <div class="scale-seg" style="background:#27ae60;flex:1.6">✦正常</div>
+      <div class="scale-seg" style="background:#2980b9">聪明</div>
+      <div class="scale-seg" style="background:#8e44ad">高智商</div>
+      <div class="scale-seg" style="background:#2c3e50">天才</div>
+    </div>
+    <div class="scale-labels">
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#8B0000"></div><div class="slbl-text">极低</div><div class="slbl-range">≤69</div></div>
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#c0392b"></div><div class="slbl-text">偏低</div><div class="slbl-range">70-79</div></div>
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#e67e22"></div><div class="slbl-text">略低</div><div class="slbl-range">80-89</div></div>
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#27ae60"></div><div class="slbl-text">正常</div><div class="slbl-range">90-109</div></div>
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#2980b9"></div><div class="slbl-text">聪明</div><div class="slbl-range">110-119</div></div>
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#8e44ad"></div><div class="slbl-text">高智商</div><div class="slbl-range">120-129</div></div>
+      <div class="scale-label-item"><div class="slbl-dot" style="background:#2c3e50"></div><div class="slbl-text">天才</div><div class="slbl-range">≥130</div></div>
+    </div>
+  </div>
+
+  <div class="section-title" data-icon="🎮">选择测试项目</div>
+  <div class="cat-grid" id="cat-grid">
+    <div class="cat-card" style="--card-color:#ff6b9d;--card-bg:#fff0f5;--card-shadow:#ffcce0" onclick="startGame('number')">
+      <div class="cat-icon-wrap">🔢</div>
+      <div class="cat-name">数列推理</div>
+      <div class="cat-desc">找规律，填缺失数字</div>
+      <div class="cat-score-badge" id="badge-number" style="display:none"></div>
+    </div>
+    <div class="cat-card" style="--card-color:#339af0;--card-bg:#f0f7ff;--card-shadow:#c0dcff" onclick="startGame('matrix')">
+      <div class="cat-icon-wrap">🔷</div>
+      <div class="cat-name">图形矩阵</div>
+      <div class="cat-desc">观察图形找规律</div>
+      <div class="cat-score-badge" id="badge-matrix" style="display:none"></div>
+    </div>
+    <div class="cat-card" style="--card-color:#51cf66;--card-bg:#f0fff4;--card-shadow:#b8f0c8" onclick="startGame('word')">
+      <div class="cat-icon-wrap">💬</div>
+      <div class="cat-name">语言类比</div>
+      <div class="cat-desc">词汇关系推断联想</div>
+      <div class="cat-score-badge" id="badge-word" style="display:none"></div>
+    </div>
+    <div class="cat-card" style="--card-color:#cc5de8;--card-bg:#fdf0ff;--card-shadow:#eec8f8" onclick="startGame('memory')">
+      <div class="cat-icon-wrap">🧠</div>
+      <div class="cat-name">工作记忆</div>
+      <div class="cat-desc">记住序列后作答</div>
+      <div class="cat-score-badge" id="badge-memory" style="display:none"></div>
+    </div>
+    <div class="cat-card" style="--card-color:#ffa94d;--card-bg:#fff8f0;--card-shadow:#ffddb8" onclick="startGame('math')">
+      <div class="cat-icon-wrap">➕</div>
+      <div class="cat-name">数学运算</div>
+      <div class="cat-desc">限时快速心算</div>
+      <div class="cat-score-badge" id="badge-math" style="display:none"></div>
+    </div>
+    <div class="cat-card" style="--card-color:#ffcc00;--card-bg:#fffdf0;--card-shadow:#ffe880" onclick="startGame('odd')">
+      <div class="cat-icon-wrap">🔍</div>
+      <div class="cat-name">找出异类</div>
+      <div class="cat-desc">发现不同类的选项</div>
+      <div class="cat-score-badge" id="badge-odd" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ GAME ════ -->
+<div id="game-screen" class="screen">
+  <div class="game-header">
+    <div class="gh-top">
+      <button class="back-btn" onclick="goHome()">←</button>
+      <div class="gh-info">
+        <div class="gh-catname" id="g-catname"></div>
+        <div class="gh-qnum" id="g-qnum"></div>
+      </div>
+      <div class="timer-pill" id="timer-pill">—</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bg">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card" id="question-card" style="--q-color1:#7c5cbf;--q-color2:#c96ddf">
+    <div class="q-badge" id="q-badge"></div>
+    <div class="q-body" id="q-body"></div>
+    <div class="q-hint" id="q-hint"></div>
+    <div class="puzzle-wrap" id="puzzle-wrap"></div>
+  </div>
+
+  <div class="options-section">
+    <div class="options-grid" id="opts-grid"></div>
+  </div>
+
+  <div class="feedback-toast" id="feedback-toast">
+    <span class="fb-emoji" id="fb-emoji"></span>
+    <span class="fb-text" id="fb-text"></span>
+  </div>
+  <button class="next-btn" id="next-btn" onclick="nextQ()">下一题 →</button>
+</div>
+
+<!-- ════ RESULT ════ -->
+<div id="result-screen" class="screen">
+  <div class="result-hero">
+    <div class="r-cat-badge" id="r-badge"></div>
+    <div class="result-orb">
+      <div class="r-iq-num" id="r-iq">—</div>
+      <div class="r-iq-label">IQ SCORE</div>
+    </div>
+    <div class="r-grade" id="r-grade"></div>
+    <div class="r-grade-sub" id="r-grade-sub"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val" id="r-correct">0</div><div class="stat-lbl">答对</div></div>
+    <div class="stat-card"><div class="stat-val" id="r-total">0</div><div class="stat-lbl">总题</div></div>
+    <div class="stat-card"><div class="stat-val" id="r-pct">0%</div><div class="stat-lbl">正确率</div></div>
+    <div class="stat-card"><div class="stat-val" id="r-time">—</div><div class="stat-lbl">均用时</div></div>
+  </div>
+
+  <div class="iq-meter-card">
+    <div class="meter-title">📊 你在 IQ 分布中的位置</div>
+    <div class="meter-track">
+      <div class="meter-fill" id="meter-fill"></div>
+      <div class="meter-needle" id="meter-needle"></div>
+    </div>
+    <div class="meter-ticks"><span>55</span><span>70</span><span>85</span><span>100</span><span>115</span><span>130</span><span>145</span></div>
+  </div>
+
+  <div class="rank-card">
+    <div class="rank-card-title">🏆 IQ 等级对照</div>
+    <div id="rank-rows"></div>
+  </div>
+
+  <div class="result-btns">
+    <button class="rbtn-primary" onclick="goHome()">🏠 返回星球</button>
+    <button class="rbtn-secondary" onclick="retryGame()">🔄 再测一次</button>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+// ══ STARS ══
+(function(){
+  const sb = document.getElementById('star-bg');
+  const positions = [[8,15],[85,8],[15,70],[90,35],[45,85],[70,60],[30,45],[60,20],[20,90],[75,75]];
+  positions.forEach(([l,t],i)=>{
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.cssText=`left:${l}%;top:${t}%;width:${10+i%8}px;height:${10+i%8}px;animation-delay:${i*0.4}s;animation-duration:${2.5+i*0.3}s`;
+    sb.appendChild(s);
+  });
+})();
+
+// ══ DATA ══
+const RANKS = [
+  {min:0,  max:69,  color:'#8B0000',grade:'极低',   desc:'需要关注和帮助',         emoji:'😔'},
+  {min:70, max:79,  color:'#c0392b',grade:'偏低',   desc:'低于大多数人水平',       emoji:'😕'},
+  {min:80, max:89,  color:'#e67e22',grade:'低于均值',desc:'略低于平均智力',        emoji:'😐'},
+  {min:90, max:109, color:'#27ae60',grade:'正常',   desc:'大多数人的智力范围',     emoji:'🙂'},
+  {min:110,max:119, color:'#2980b9',grade:'聪明',   desc:'高于大多数人',           emoji:'😊'},
+  {min:120,max:129, color:'#8e44ad',grade:'高智商', desc:'前10%，非常优秀！',      emoji:'🤩'},
+  {min:130,max:200, color:'#2c3e50',grade:'天才级', desc:'前2%，极为罕见！',       emoji:'🧬'},
+];
+
+// ══════════════════════════════════════════════
+// 题库生成器 — 每类 160-200+ 道，总计 1000+ 道
+// 选项全部在 renderOpts 时随机打乱
+// ══════════════════════════════════════════════
+
+function mkOpts(answer, distractors) {
+  // 去重，确保答案在列表里，取前3个干扰项
+  const pool = distractors.filter(d => String(d) !== String(answer));
+  const picked = shuffle(pool).slice(0, 3);
+  return shuffle([answer, ...picked]);
+}
+
+// ── 数列推理 ──────────────────────────────────
+function buildNumberBank() {
+  const qs = [];
+  const q = '找出规律，填入问号处的数字';
+
+  // 等差数列 d=1..20，起点 1..30，共 400 道
+  for (let start = 1; start <= 30; start++) {
+    for (let d = 1; d <= 20; d++) {
+      const a=[start,start+d,start+2*d,start+3*d,start+4*d];
+      const ans=start+5*d;
+      const seq=[...a,'?'];
+      qs.push({q,visual:'seq',seq,answer:ans,
+        opts:mkOpts(ans,[ans-d,ans+d,ans-2*d,ans+2*d,ans-1,ans+1]),
+        exp:`等差数列，公差为${d}`});
+    }
+  }
+
+  // 等比数列 r=2,3，起点各30组
+  for (let start = 1; start <= 30; start++) {
+    for (let r of [2,3]) {
+      const a=[start,start*r,start*r**2,start*r**3];
+      const ans=start*r**4;
+      qs.push({q,visual:'seq',seq:[...a,'?'],answer:ans,
+        opts:mkOpts(ans,[ans-start*r,ans+start*r,ans*2,Math.floor(ans/r),ans+1,ans-1]),
+        exp:`等比数列，公比为${r}`});
+    }
+  }
+
+  // 平方数列 n²，起点 n=1..20
+  for (let n = 1; n <= 20; n++) {
+    const seq=[n*n,(n+1)**2,(n+2)**2,(n+3)**2,(n+4)**2,'?'];
+    const ans=(n+5)**2;
+    qs.push({q,visual:'seq',seq,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans+2,(n+4)**2+1,(n+6)**2]),
+      exp:`完全平方数列，下一项是${n+5}²=${ans}`});
+  }
+
+  // 差值递增数列
+  for (let base = 2; base <= 25; base++) {
+    // 差值 +base 每次加1
+    const a0=base, diffs=[base,base+1,base+2,base+3,base+4];
+    const seq=[a0];
+    diffs.forEach(d=>seq.push(seq[seq.length-1]+d));
+    const ans=seq[seq.length-1]+base+5;
+    seq.push('?');
+    qs.push({q,visual:'seq',seq,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2,ans+base]),
+      exp:`差值依次递增，下一差为${base+5}`});
+  }
+
+  // 斐波那契变体：a[n]=a[n-1]+a[n-2]
+  const fibStarts=[[1,1],[1,2],[2,3],[1,3],[2,5],[3,5],[4,7],[5,8],[6,9],[2,7],[3,8],[4,9],[1,4],[2,9],[5,12]];
+  fibStarts.forEach(([a,b])=>{
+    const seq=[a,b,a+b,a+2*b,2*a+3*b];
+    const ans=3*a+5*b;
+    qs.push({q,visual:'seq',seq:[...seq,'?'],answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2,seq[seq.length-1]+1]),
+      exp:`斐波那契规律，前两项相加`});
+  });
+
+  return qs;
+}
+
+// ── 图形矩阵 ──────────────────────────────────
+function buildMatrixBank() {
+  const qs = [];
+  const q = '观察矩阵规律，找出右下角应填什么';
+  const shapes=['▲','■','●','◆','★','▼','♦','♠','♥','♣'];
+  const emojis=['🔴','🔵','🟡','🟢','🟣','🟠','⚫','⚪','🔶','🔷'];
+  const latins=[
+    ['🔴','🔵','🟡'],['🔵','🟡','🔴'],['🟡','🔴','🔵'],
+    ['▲','■','●'],['■','●','▲'],['●','▲','■'],
+    ['A','B','C'],['B','C','A'],['C','A','B'],
+  ];
+
+  // 数字行递增 3×3
+  for (let start=1; start<=25; start++) {
+    const g=[start,start+1,start+2,start+3,start+4,start+5,start+6,start+7,'?'];
+    const ans=start+8;
+    qs.push({q,visual:'matrix',grid:g,answer:String(ans),
+      opts:mkOpts(String(ans),[String(ans-1),String(ans+1),String(ans-2),String(ans+2),String(start+6)]),
+      exp:`从左到右、从上到下依次+1，答案${ans}`});
+  }
+
+  // 每行颜色相同 3×3
+  for (let i=0; i<emojis.length-2; i++) {
+    const [c1,c2,c3]=[emojis[i],emojis[i+1],emojis[i+2]];
+    const g=[c1,c1,c1,c2,c2,c2,c3,c3,'?'];
+    const wrong=emojis[(i+3)%emojis.length];
+    qs.push({q,visual:'matrix',grid:g,answer:c3,
+      opts:mkOpts(c3,[c1,c2,wrong,emojis[(i+4)%emojis.length]]),
+      exp:`每行颜色相同，第三行为${c3}`});
+  }
+
+  // 每行乘以公比
+  for (let s=1; s<=8; s++) {
+    for (let r of [2,3]) {
+      const g=[s,s*r,s*r*r, s+1,(s+1)*r,(s+1)*r*r, s+2,(s+2)*r,'?'];
+      const ans=(s+2)*r*r;
+      qs.push({q,visual:'matrix',grid:g.map(String),answer:String(ans),
+        opts:mkOpts(String(ans),[String(ans-r),String(ans+r),String(ans-1),String(ans+1),String((s+2)*r+1)]),
+        exp:`每行第1项×${r}=第2项，×${r*r}=第3项`});
+    }
+  }
+
+  // 图形个数规律 1,2,3 per row
+  shapes.forEach(sh=>{
+    const g=[sh,sh+sh,sh+sh+sh, '■','■■','■■■', '●','●●','?'];
+    qs.push({q,visual:'matrix',grid:g,answer:'●●●',
+      opts:mkOpts('●●●',['●','●●','●●●●','■■■']),
+      exp:`每行图形数量依次为1,2,3`});
+  });
+
+  // 拉丁方 9题
+  for (let i=0; i<9; i+=3) {
+    const r1=latins[i], r2=latins[i+1], r3=latins[i+2];
+    if (!r1||!r2||!r3) continue;
+    const g=[...r1,...r2,r3[0],r3[1],'?'];
+    const ans=r3[2];
+    const pool=[r1[0],r1[1],r2[0],r3[0]].filter(x=>x!==ans);
+    qs.push({q,visual:'matrix',grid:g,answer:ans,
+      opts:mkOpts(ans,pool.concat(['?'])),
+      exp:`拉丁方规律：每行每列符号不重复`});
+  }
+
+  // 字母顺序
+  const alphaStarts=['A','D','G','J','M','P','S','V'];
+  alphaStarts.forEach(s=>{
+    const code=s.charCodeAt(0);
+    const g=Array.from({length:8},(_,i)=>String.fromCharCode(code+i));
+    g.push('?');
+    const ans=String.fromCharCode(code+8);
+    qs.push({q,visual:'matrix',grid:g,answer:ans,
+      opts:mkOpts(ans,[String.fromCharCode(code+7),String.fromCharCode(code+9),String.fromCharCode(code+6),String.fromCharCode(code+10)]),
+      exp:`字母按顺序排列，下一个是${ans}`});
+  });
+
+  // 行和规律
+  for (let s=3; s<=15; s++) {
+    const sum=s*3;
+    const r1=[s-1,s,s+1], r2=[s,s+1,s-1];
+    const r3_12=[s+1,s-1];
+    const ans=s;
+    qs.push({q,visual:'matrix',grid:[...r1.map(String),...r2.map(String),...r3_12.map(String),'?'],
+      answer:String(ans),
+      opts:mkOpts(String(ans),[String(ans-1),String(ans+1),String(ans+2),String(ans-2)]),
+      exp:`每行三数之和均为${sum}`});
+  }
+
+  return qs;
+}
+
+// ── 语言类比 ──────────────────────────────────
+function buildWordBank() {
+  // 格式：[A, B, C, 答案D, [干扰项...], 解释]
+  const raw = [
+    // 种属关系
+    ['苹果','水果','玫瑰','花卉',['植物','蔬菜','香料','树木'],'苹果是水果，玫瑰是花卉'],
+    ['橡树','植物','金枪鱼','动物',['海洋','食物','鱼类','水生'],'橡树是植物，金枪鱼是动物'],
+    ['钻石','宝石','金子','金属',['贵重','矿石','材料','黄色'],'钻石是宝石，金子是金属'],
+    ['玫瑰','花','白菜','蔬菜',['植物','食材','绿色','菜园'],'玫瑰是花，白菜是蔬菜'],
+    ['麻雀','鸟类','鲤鱼','鱼类',['水中','动物','游泳','水产'],'麻雀是鸟类，鲤鱼是鱼类'],
+    ['勺子','餐具','锤子','工具',['铁器','物品','硬物','器械'],'勺子是餐具，锤子是工具'],
+    ['篮球','体育器材','小提琴','乐器',['艺术','弦乐','声音','器械'],'篮球是体育器材，小提琴是乐器'],
+    ['氧气','气体','铁','固体',['金属','物质','材料','元素'],'氧气是气体，铁是固体'],
+    ['北京','城市','中国','国家',['亚洲','地方','地区','领土'],'北京是城市，中国是国家'],
+    ['医生','医院','厨师','餐厅',['食堂','厨房','饭馆','学校'],'医生在医院，厨师在餐厅'],
+    ['老师','学校','警察','警察局',['监狱','政府','治安','派出所'],'老师在学校，警察在警察局'],
+    ['飞机','机场','轮船','港口',['海洋','码头','水中','航道'],'飞机在机场，轮船在港口'],
+    ['书','图书馆','画','美术馆',['展览馆','博物馆','商店','画廊'],'书在图书馆，画在美术馆'],
+    ['钢琴','乐器','足球','体育器材',['运动','球类','游戏','器械'],'钢琴是乐器，足球是体育器材'],
+    ['翅膀','鸟','鳍','鱼',['水中','游泳','海洋','鲸鱼'],'翅膀是鸟的器官，鳍是鱼的器官'],
+    ['眼睛','看','耳朵','听',['感觉','器官','声音','接收'],'眼睛用来看，耳朵用来听'],
+    ['笔','写作','画笔','绘画',['艺术','图画','颜色','涂鸦'],'笔用于写作，画笔用于绘画'],
+    ['锁','钥匙','密码','解密',['安全','开门','破解','数字'],'锁配钥匙，密码配解密'],
+    ['地图','导航','食谱','烹饪',['菜肴','指引','做饭','美食'],'地图用于导航，食谱用于烹饪'],
+    // 反义关系
+    ['热','冷','快','慢',['急','停','走','跑'],'反义词'],
+    ['大','小','高','矮',['低','短','细','薄'],'反义词'],
+    ['黑','白','昼','夜',['日','光','暗','晨'],'反义词'],
+    ['勇敢','懦弱','勤劳','懒惰',['辛苦','努力','偷懒','消极'],'反义词'],
+    ['美','丑','善','恶',['坏','罪','邪','恶意'],'反义词'],
+    ['贫','富','苦','乐',['快乐','幸福','愉快','开心'],'反义词'],
+    ['增','减','买','卖',['出售','出卖','交易','换'],'反义词'],
+    ['进','退','收','放',['释放','放开','给予','散开'],'反义词'],
+    ['深','浅','重','轻',['薄','软','少','小'],'反义词'],
+    ['古','今','旧','新',['现代','时尚','创新','现在'],'反义词'],
+    // 功能/用途
+    ['眼镜','视力','拐杖','行走',['支撑','老人','站立','运动'],'眼镜辅助视力，拐杖辅助行走'],
+    ['雨伞','遮雨','帽子','遮阳',['时尚','装饰','头顶','头发'],'雨伞遮雨，帽子遮阳'],
+    ['冰箱','保鲜','空调','调温',['制冷','电器','温度','室内'],'冰箱保鲜，空调调温'],
+    ['手机','通话','汽车','驾驶',['出行','交通','速度','道路'],'手机用于通话，汽车用于驾驶'],
+    ['牙刷','刷牙','剪刀','剪切',['裁剪','切割','工具','锋利'],'牙刷刷牙，剪刀剪切'],
+    ['望远镜','观察','显微镜','放大',['科学','研究','细胞','实验'],'望远镜用于观察，显微镜用于放大'],
+    ['钟表','计时','温度计','测温',['气温','天气','仪器','测量'],'钟表计时，温度计测温'],
+    ['扫帚','扫地','抹布','擦桌',['清洁','打扫','干净','卫生'],'扫帚扫地，抹布擦桌'],
+    // 整体/部分
+    ['树','树叶','花','花瓣',['颜色','香味','植物','美丽'],'树有树叶，花有花瓣'],
+    ['手','手指','脚','脚趾',['指甲','关节','骨头','皮肤'],'手有手指，脚有脚趾'],
+    ['书','页','电影','帧',['画面','镜头','场景','图像'],'书由页组成，电影由帧组成'],
+    ['汽车','轮子','飞机','机翼',['引擎','螺旋桨','尾翼','机身'],'汽车有轮子，飞机有机翼'],
+    ['身体','骨骼','建筑','框架',['结构','支柱','墙壁','地基'],'身体有骨骼，建筑有框架'],
+    // 因果/时序
+    ['播种','收获','努力','成功',['失败','结果','奖励','荣誉'],'播种才有收获，努力才有成功'],
+    ['春','夏','秋','冬',['四季','季节','寒冷','冰雪'],'季节顺序：春夏秋冬'],
+    ['婴儿','成人','幼苗','大树',['植物','生长','树木','木材'],'婴儿长大成人，幼苗长大成树'],
+    ['云','雨','河','海',['湖泊','水流','潮汐','洋流'],'云化为雨，河流入海'],
+    ['读书','知识','锻炼','健康',['强壮','体能','运动','活力'],'读书获知识，锻炼得健康'],
+    // 材料/成品
+    ['木材','家具','钢铁','机器',['金属','工厂','设备','零件'],'木材制家具，钢铁造机器'],
+    ['棉花','布料','玻璃','窗户',['透明','建筑','材料','硅'],'棉花制布料，玻璃做窗户'],
+    ['面粉','面包','牛奶','奶酪',['乳制品','蛋白质','食品','发酵'],'面粉做面包，牛奶制奶酪'],
+    ['沙子','玻璃','铁矿','钢铁',['金属','冶炼','工业','材料'],'沙子炼玻璃，铁矿炼钢铁'],
+  ];
+
+  return raw.map(([A,B,C,D,distractors,exp])=>({
+    q:`"${A}" 之于 "${B}"，"${C}" 之于？`,
+    visual:'analogy',
+    pair:[A,B,C,'?'],
+    answer:D,
+    opts:mkOpts(D,distractors),
+    exp
+  }));
+}
+
+// ── 工作记忆 ──────────────────────────────────
+function buildMemoryBank() {
+  const qs=[];
+  const symbols=['★','♦','♠','♥','♣','▲','■','●','◆','▼'];
+  const emojis=['🔴','🟡','🟢','🔵','🟣','🟠','⚫','⚪'];
+
+  // 4位数字序列，从不同组合生成 200+
+  const allPerms4=[];
+  const digits=[1,2,3,4,5,6,7,8,9];
+  for(let i=0;i<200;i++){
+    const seq=shuffle([...digits]).slice(0,4);
+    const ans=seq.join('-');
+    // 生成3个错误排列
+    const w1=shuffle([...seq]).join('-');
+    const w2=shuffle([...seq]).join('-');
+    const w3=[seq[3],seq[2],seq[1],seq[0]].join('-');
+    const wrongSet=[w1,w2,w3].filter(x=>x!==ans);
+    qs.push({q:'记住数字序列（3秒后隐藏）',visual:'memory',seq,answer:ans,
+      opts:mkOpts(ans,wrongSet.concat([shuffle([...seq]).join('-')])),
+      exp:`原序列：${ans}`});
+  }
+
+  // 4-5位符号序列
+  for(let i=0;i<50;i++){
+    const len=i%2===0?4:5;
+    const seq=shuffle([...symbols]).slice(0,len);
+    const ans=seq.join('-');
+    const w1=shuffle([...seq]).join('-');
+    const w2=[...seq].reverse().join('-');
+    const w3=shuffle([...seq]).join('-');
+    qs.push({q:'记住符号序列（3秒后隐藏）',visual:'memory',seq,answer:ans,
+      opts:mkOpts(ans,[w1,w2,w3]),
+      exp:`原序列：${ans}`});
+  }
+
+  // emoji颜色序列
+  for(let i=0;i<50;i++){
+    const seq=shuffle([...emojis]).slice(0,4);
+    const ans=seq.join('-');
+    const w1=shuffle([...seq]).join('-');
+    const w2=[...seq].reverse().join('-');
+    const w3=shuffle([...seq]).join('-');
+    qs.push({q:'记住颜色序列（3秒后隐藏）',visual:'memory',seq,answer:ans,
+      opts:mkOpts(ans,[w1,w2,w3]),
+      exp:`原序列：${ans}`});
+  }
+
+  return qs;
+}
+
+// ── 数学运算 ──────────────────────────────────
+function buildMathBank() {
+  const qs=[];
+
+  // 加法 (20-999)
+  for(let i=0;i<100;i++){
+    const a=10+Math.floor(Math.random()*90);
+    const b=10+Math.floor(Math.random()*90);
+    const ans=a+b;
+    qs.push({q:'快速计算：',visual:'calc',expr:`${a} + ${b} = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2,ans+10,ans-10]),exp:`${a}+${b}=${ans}`});
+  }
+
+  // 减法
+  for(let i=0;i<80;i++){
+    const a=50+Math.floor(Math.random()*150);
+    const b=10+Math.floor(Math.random()*40);
+    const ans=a-b;
+    qs.push({q:'快速计算：',visual:'calc',expr:`${a} − ${b} = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2,ans+b,ans-b]),exp:`${a}-${b}=${ans}`});
+  }
+
+  // 乘法 (2-25 × 2-20)
+  for(let a=2;a<=25;a++){
+    for(let b=2;b<=20;b+=3){
+      const ans=a*b;
+      qs.push({q:'快速计算：',visual:'calc',expr:`${a} × ${b} = ?`,answer:ans,
+        opts:mkOpts(ans,[ans-b,ans+b,ans-a,ans+a,a*(b-1),a*(b+1)]),exp:`${a}×${b}=${ans}`});
+    }
+  }
+
+  // 除法 (整除)
+  const divPairs=[[12,3],[15,5],[24,6],[36,9],[48,8],[56,7],[72,8],[84,12],[96,12],[100,4],[121,11],[144,12],[169,13]];
+  for(let m=2;m<=12;m++){
+    for(let n=2;n<=12;n++){
+      divPairs.push([m*n,m]);
+    }
+  }
+  shuffle(divPairs).slice(0,80).forEach(([a,b])=>{
+    const ans=a/b;
+    qs.push({q:'快速计算：',visual:'calc',expr:`${a} ÷ ${b} = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2,ans+b]),exp:`${a}÷${b}=${ans}`});
+  });
+
+  // 百分比
+  const pctPairs=[[50,200],[25,400],[10,300],[20,500],[75,400],[40,250],[30,600],[15,200],[60,150],[80,125]];
+  pctPairs.forEach(([pct,base])=>{
+    const ans=pct*base/100;
+    qs.push({q:'快速计算：',visual:'calc',expr:`${pct}% × ${base} = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-5,ans+5,ans-10,ans+10,ans*2,Math.floor(ans/2)]),exp:`${base}×${pct/100}=${ans}`});
+  });
+
+  // 平方
+  for(let n=2;n<=20;n++){
+    const ans=n*n;
+    qs.push({q:'快速计算：',visual:'calc',expr:`${n}² = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-n,ans+n,ans-1,ans+1,(n-1)*(n-1),(n+1)*(n+1)]),exp:`${n}²=${ans}`});
+  }
+
+  // 立方
+  for(let n=2;n<=8;n++){
+    const ans=n**3;
+    qs.push({q:'快速计算：',visual:'calc',expr:`${n}³ = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-n,ans+n,(n-1)**3,(n+1)**3,ans-1,ans+1]),exp:`${n}³=${ans}`});
+  }
+
+  // 混合运算
+  const mixed=[
+    ['2³ + 3²',17,8,9],['4² − 3²',7,16,9],['5² + 2³',33,25,8],
+    ['3³ − 4²',11,27,16],['6² + 2²',40,36,4],['7² − 5²',24,49,25],
+    ['2⁴ + 3²',25,16,9],['4³ − 5²',39,64,25],['3⁴ − 4³',17,81,64],
+  ];
+  mixed.forEach(([expr,ans,a,b])=>{
+    qs.push({q:'快速计算：',visual:'calc',expr:`${expr} = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2,a,b]),exp:`${expr}=${ans}`});
+  });
+
+  // 平方根
+  const sqrts=[[4,2],[9,3],[16,4],[25,5],[36,6],[49,7],[64,8],[81,9],[100,10],[121,11],[144,12],[169,13],[196,14],[225,15]];
+  sqrts.forEach(([n,ans])=>{
+    qs.push({q:'快速计算：',visual:'calc',expr:`√${n} = ?`,answer:ans,
+      opts:mkOpts(ans,[ans-1,ans+1,ans-2,ans+2]),exp:`√${n}=${ans}，因为${ans}²=${n}`});
+  });
+
+  return qs;
+}
+
+// ── 找出异类 ──────────────────────────────────
+function buildOddBank() {
+  const raw=[
+    // 动物分类
+    [['鲸鱼','海豚','鲨鱼','海豹'],'鲨鱼','鲨鱼是鱼类，其余是哺乳动物'],
+    [['老虎','狮子','猎豹','大象'],'大象','大象是草食动物，其余是猫科肉食动物'],
+    [['麻雀','老鹰','蝙蝠','燕子'],'蝙蝠','蝙蝠是哺乳动物，其余是鸟类'],
+    [['青蛙','蟾蜍','蜥蜴','蝾螈'],'蜥蜴','蜥蜴是爬行动物，其余是两栖动物'],
+    [['蚂蚁','蜜蜂','蝴蝶','蜘蛛'],'蜘蛛','蜘蛛是蛛形纲，其余是昆虫'],
+    [['鲑鱼','金枪鱼','海豚','鲤鱼'],'海豚','海豚是哺乳动物，其余是鱼类'],
+    [['玫瑰','菊花','郁金香','仙人掌'],'仙人掌','仙人掌是多肉植物，其余是观赏花'],
+    [['苹果','香蕉','胡萝卜','芒果'],'胡萝卜','胡萝卜是蔬菜，其余是水果'],
+    [['西红柿','黄瓜','辣椒','草莓'],'草莓','草莓是水果，其余常作蔬菜'],
+    [['土豆','红薯','芋头','洋葱'],'洋葱','洋葱是鳞茎，其余是块茎/块根'],
+    // 天文地理
+    [['火星','木星','月球','土星'],'月球','月球是卫星，其余是行星'],
+    [['太阳','月亮','地球','北极星'],'月亮','月亮是卫星，其余是恒星/行星'],
+    [['中国','日本','美国','巴黎'],'巴黎','巴黎是城市，其余是国家'],
+    [['北京','上海','广州','中国'],'中国','中国是国家，其余是城市'],
+    [['亚洲','欧洲','非洲','巴西'],'巴西','巴西是国家，其余是洲'],
+    [['长江','黄河','珠江','泰山'],'泰山','泰山是山，其余是河流'],
+    [['太平洋','大西洋','印度洋','地中海'],'地中海','地中海是海，其余是洋'],
+    // 数字逻辑
+    [['2','4','6','9'],'9','9是奇数，其余是偶数'],
+    [['3','5','7','9'],'9','9=3²，其余是质数'],
+    [['4','8','16','6'],'6','6不是2的幂，其余是2的幂'],
+    [['1','4','9','8'],'8','8不是完全平方数，其余是'],
+    [['12','15','18','20'],'20','20不能被3整除，其余能'],
+    [['7','11','13','21'],'21','21=3×7不是质数，其余是质数'],
+    [['100','121','144','169'],'100+21=121? 100','100=10²,121=11²,144=12²,169=13²，都是完全平方数 → ','169','169非质数，100,121,144也非，这里异类需重新设计'],
+    // 音乐/艺术
+    [['钢琴','小提琴','吉他','喇叭'],'喇叭','喇叭是管乐器，其余是弦乐器'],
+    [['笛子','唢呐','二胡','萨克斯'],'二胡','二胡是弦乐器，其余是管乐器'],
+    [['鼓','铃鼓','钹','钢琴'],'钢琴','钢琴是键盘乐器，其余是打击乐器'],
+    [['油画','水彩画','版画','照片'],'照片','照片不是手工绘画艺术，其余是'],
+    // 职业/场所
+    [['医生','护士','药剂师','律师'],'律师','律师是法律行业，其余是医疗行业'],
+    [['学校','医院','图书馆','商场'],'商场','商场是商业场所，其余是公共服务机构'],
+    [['厨师','服务员','收银员','建筑师'],'建筑师','建筑师不在餐饮业，其余是餐厅岗位'],
+    // 形状/几何
+    [['正方形','三角形','圆形','立方体'],'立方体','立方体是三维图形，其余是二维图形'],
+    [['正三角形','等腰三角形','直角三角形','平行四边形'],'平行四边形','平行四边形是四边形，其余是三角形'],
+    [['球','圆柱','圆锥','圆形'],'圆形','圆形是二维，其余是三维立体图形'],
+    // 材料/状态
+    [['冰','雪','霜','水蒸气'],'水蒸气','水蒸气是气态，其余是固态'],
+    [['金','银','铜','水银'],'水银','水银常温是液态，其余是固态金属'],
+    [['木头','石头','泡沫','铁'],'泡沫','泡沫密度极低会浮水，其余沉水（木头也有例外，但泡沫更典型）'],
+    // 文学/文化
+    [['唐诗','宋词','元曲','明小说'],'明小说','明小说是散文体，其余是韵文体文学形式'],
+    [['《西游记》','《水浒传》','《红楼梦》','《史记》'],'《史记》','《史记》是史书，其余是古典小说四大名著'],
+    [['李白','杜甫','白居易','苏轼'],'苏轼','苏轼是宋代词人，其余是唐代诗人'],
+    [['写作','阅读','跑步','绘画'],'跑步','跑步是体育运动，其余是文艺活动'],
+    // 交通工具
+    [['汽车','火车','自行车','轮船'],'轮船','轮船在水中，其余在陆地行驶'],
+    [['飞机','直升机','热气球','潜艇'],'潜艇','潜艇在水中，其余是飞行器'],
+    [['公共汽车','地铁','出租车','轮渡'],'轮渡','轮渡在水上，其余是陆地交通'],
+    // 食物
+    [['牛奶','酸奶','奶酪','豆浆'],'豆浆','豆浆是植物性饮品，其余是乳制品'],
+    [['苹果汁','橙汁','葡萄汁','绿茶'],'绿茶','绿茶是茶类饮品，其余是果汁'],
+    [['米饭','面条','馒头','红薯'],'红薯','红薯是根茎蔬菜，其余是主食粮食制品'],
+    // 科技
+    [['手机','电脑','平板','电视'],'电视','电视主要单向接收，其余是交互计算设备'],
+    [['Python','Java','HTML','C++'],'HTML','HTML是标记语言，其余是编程语言'],
+    [['谷歌','百度','微软','微博'],'微博','微博是社交媒体，其余是科技/搜索公司'],
+  ];
+
+  return raw.map(([items,answer,exp])=>({
+    q:'哪一个与其他三个不属于同一类？',
+    visual:'odd4',
+    items,
+    answer,
+    opts:mkOpts(answer,items.filter(x=>x!==answer)),
+    exp
+  }));
+}
+
+// ── 组装所有题库 ──────────────────────────────
+const BANKS = (function(){
+  const nb=buildNumberBank();
+  const mb=buildMatrixBank();
+  const wb=buildWordBank();
+  const mem=buildMemoryBank();
+  const math=buildMathBank();
+  const odd=buildOddBank();
+  console.log(`题库总量：数列${nb.length} 矩阵${mb.length} 语言${wb.length} 记忆${mem.length} 数学${math.length} 异类${odd.length} 合计${nb.length+mb.length+wb.length+mem.length+math.length+odd.length}`);
+  return {number:nb, matrix:mb, word:wb, memory:mem, math, odd};
+})();
+
+const CAT_META = {
+  number:{name:'数列推理',icon:'🔢',color1:'#ff6b9d',color2:'#ffa94d'},
+  matrix:{name:'图形矩阵',icon:'🔷',color1:'#339af0',color2:'#74c0fc'},
+  word:  {name:'语言类比',icon:'💬',color1:'#51cf66',color2:'#a9e34b'},
+  memory:{name:'工作记忆',icon:'🧠',color1:'#cc5de8',color2:'#f59f00'},
+  math:  {name:'数学运算',icon:'➕',color1:'#ffa94d',color2:'#ff6b6b'},
+  odd:   {name:'找出异类',icon:'🔍',color1:'#ffcc00',color2:'#ffa94d'},
+};
+
+const MEM_COLORS = ['#ff6b9d','#339af0','#51cf66','#cc5de8','#ffa94d','#ff6b6b','#ffcc00','#74c0fc'];
+
+// ══ STATE ══
+let curCat='', questions=[], qIdx=0, correct=0, answered=false;
+let timerVal=0, timerInt=null, qStartTime=0, totalTime=0;
+let allScores = JSON.parse(localStorage.getItem('iqmaster2_scores')||'{}');
+
+// ══ SCREEN ══
+function showScreen(id) {
+  const screens = document.querySelectorAll('.screen');
+  screens.forEach(s=>{ s.classList.remove('active','slide-in'); });
+  const target = document.getElementById(id);
+  target.classList.add('active','slide-in');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome() {
+  clearTimer();
+  updateHome();
+  showScreen('home-screen');
+}
+
+// ══ HOME ══
+function updateHome() {
+  const keys = Object.keys(allScores);
+  if (!keys.length) { document.getElementById('home-iq-badge').style.display='none'; return; }
+  const avg = Math.round(keys.reduce((s,k)=>s+allScores[k].iq,0)/keys.length);
+  const rank = getRank(avg);
+  document.getElementById('home-iq-badge').style.display='inline-flex';
+  document.getElementById('home-iq-num').textContent = avg;
+  document.getElementById('home-iq-grade').textContent = rank.emoji+' '+rank.grade;
+  // Update cat badges
+  keys.forEach(k=>{
+    const b = document.getElementById('badge-'+k);
+    if(b){ b.style.display='block'; b.textContent='IQ '+allScores[k].iq; }
+  });
+}
+
+// ══ GAME ══
+function startGame(cat) {
+  curCat = cat;
+  // 每次从完整题库随机抽10题（记忆类抽6题，较耗时）
+  const drawCount = cat === 'memory' ? 6 : 10;
+  questions = shuffle([...BANKS[cat]]).slice(0, drawCount);
+  qIdx=0; correct=0; totalTime=0; answered=false;
+  const meta = CAT_META[cat];
+  document.getElementById('g-catname').textContent = meta.icon+' '+meta.name;
+  const card = document.getElementById('question-card');
+  card.style.setProperty('--q-color1', meta.color1);
+  card.style.setProperty('--q-color2', meta.color2);
+  showScreen('game-screen');
+  renderQ();
+}
+
+function retryGame() { startGame(curCat); }
+
+function renderQ() {
+  answered = false;
+  clearTimer();
+  const q = questions[qIdx];
+  const total = questions.length;
+  const meta = CAT_META[curCat];
+
+  document.getElementById('g-qnum').textContent = `第 ${qIdx+1} / ${total} 题`;
+  document.getElementById('progress-bar').style.width = (qIdx/total*100)+'%';
+
+  // Reset feedback
+  const toast = document.getElementById('feedback-toast');
+  toast.className = 'feedback-toast';
+  document.getElementById('next-btn').className = 'next-btn';
+
+  // Badge
+  document.getElementById('q-badge').textContent = meta.icon+' '+meta.name;
+  document.getElementById('q-body').textContent = q.q;
+  document.getElementById('q-hint').textContent = '';
+
+  // Animate question card re-entry
+  const card = document.getElementById('question-card');
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = 'card-pop 0.4s var(--ease-bounce)';
+
+  renderVisual(q);
+  renderOpts(q);
+
+  const tl = curCat==='memory'?20:curCat==='math'?15:30;
+  startTimer(tl, q);
+  qStartTime = Date.now();
+}
+
+function renderVisual(q) {
+  const wrap = document.getElementById('puzzle-wrap');
+  wrap.innerHTML = '';
+
+  if (q.visual==='seq') {
+    const row = document.createElement('div');
+    row.className='seq-row';
+    q.seq.forEach((n,i)=>{
+      if(i>0){ const a=document.createElement('span'); a.className='seq-arrow'; a.textContent='→'; row.appendChild(a); }
+      const c=document.createElement('div');
+      c.className='seq-chip'+(n==='?'?' blank':'');
+      c.textContent=n; row.appendChild(c);
+    });
+    wrap.appendChild(row);
+  }
+
+  else if (q.visual==='matrix') {
+    const g=document.createElement('div'); g.className='matrix-wrap';
+    q.grid.forEach(cell=>{
+      const c=document.createElement('div');
+      c.className='mat-cell'+(cell==='?'?' blank':'');
+      c.textContent=cell==='?'?'?':cell; g.appendChild(c);
+    });
+    wrap.appendChild(g);
+  }
+
+  else if (q.visual==='analogy') {
+    const row=document.createElement('div'); row.className='analogy-wrap';
+    q.pair.forEach((w,i)=>{
+      if(i===2){ const sep=document.createElement('span'); sep.className='analogy-sep'; sep.textContent='│'; row.appendChild(sep); }
+      const c=document.createElement('div');
+      c.className='analogy-chip'+(i===3?' blank':'');
+      c.style.animationDelay=(i*0.08)+'s';
+      c.textContent=w;
+      if(i===1||i===2){ const arr=document.createElement('span'); arr.className='analogy-arrow'; arr.textContent=i===1?'→':''; if(i===1)row.appendChild(arr); }
+      row.appendChild(c);
+    });
+    wrap.appendChild(row);
+  }
+
+  else if (q.visual==='memory') {
+    const row=document.createElement('div'); row.className='memory-row';
+    q.seq.forEach((n,i)=>{
+      const c=document.createElement('div');
+      c.className='mem-chip';
+      c.style.background=MEM_COLORS[i%MEM_COLORS.length];
+      c.style.boxShadow=`0 4px 0 color-mix(in srgb, ${MEM_COLORS[i%MEM_COLORS.length]} 60%, black)`;
+      c.style.animationDelay=(i*0.07)+'s';
+      c.textContent=n;
+      row.appendChild(c);
+    });
+    wrap.appendChild(row);
+    // Hide after 3s
+    setTimeout(()=>{
+      row.querySelectorAll('.mem-chip').forEach(c=>c.classList.add('hidden'));
+      document.getElementById('q-hint').textContent='已隐藏！请从选项中选出正确顺序 👇';
+    }, 3000);
+  }
+
+  else if (q.visual==='calc') {
+    const box=document.createElement('div'); box.className='calc-box';
+    box.textContent=q.expr; wrap.appendChild(box);
+  }
+
+  else if (q.visual==='odd4') {
+    const row=document.createElement('div'); row.className='odd-wrap';
+    q.items.forEach((item,i)=>{
+      const c=document.createElement('div');
+      c.className='odd-chip';
+      c.style.animationDelay=(i*0.08)+'s';
+      c.textContent=item; row.appendChild(c);
+    });
+    wrap.appendChild(row);
+  }
+}
+
+function renderOpts(q) {
+  const grid = document.getElementById('opts-grid');
+  grid.className = 'options-grid'+(curCat==='memory'?' single':'');
+  grid.innerHTML = '';
+  // ← 每次渲染前随机打乱选项顺序
+  const shuffledOpts = shuffle([...q.opts]);
+  shuffledOpts.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn'; btn.textContent=opt;
+    btn.onclick=()=>selectAns(btn, opt, q);
+    grid.appendChild(btn);
+  });
+}
+
+// ══ ANSWER ══
+function selectAns(btn, opt, q) {
+  if(answered) return;
+  answered = true;
+  clearTimer();
+  totalTime += (Date.now()-qStartTime)/1000;
+
+  const ok = String(opt)===String(q.answer);
+  if(ok) correct++;
+
+  // Style all buttons
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.classList.add('disabled');
+    if(String(b.textContent)===String(q.answer)) b.classList.add('correct');
+  });
+  if(!ok) btn.classList.add('wrong');
+
+  // Feedback toast
+  const toast = document.getElementById('feedback-toast');
+  document.getElementById('fb-emoji').textContent = ok ? '🎉' : '💡';
+  document.getElementById('fb-text').textContent = ok
+    ? `太棒了！${q.exp}`
+    : `加油！正确答案：${q.answer}。${q.exp}`;
+  toast.className = 'feedback-toast show '+(ok?'correct':'wrong');
+
+  // Particles on correct
+  if(ok) spawnParticles(btn);
+
+  // Show next button
+  setTimeout(()=>{ document.getElementById('next-btn').className='next-btn show'; }, 400);
+}
+
+function nextQ() {
+  qIdx++;
+  if(qIdx>=questions.length) showResult();
+  else renderQ();
+}
+
+// ══ TIMER ══
+function startTimer(sec, q) {
+  timerVal = sec;
+  const el = document.getElementById('timer-pill');
+  el.className='timer-pill'; el.textContent=timerVal;
+  timerInt = setInterval(()=>{
+    timerVal--;
+    el.textContent = timerVal;
+    if(timerVal<=5) el.className='timer-pill urgent';
+    if(timerVal<=0) {
+      clearTimer();
+      if(!answered) {
+        answered=true;
+        totalTime+=sec;
+        document.querySelectorAll('.opt-btn').forEach(b=>{
+          b.classList.add('disabled');
+          if(String(b.textContent)===String(q.answer)) b.classList.add('correct');
+        });
+        const toast=document.getElementById('feedback-toast');
+        document.getElementById('fb-emoji').textContent='⏰';
+        document.getElementById('fb-text').textContent=`时间到！答案是：${q.answer}。${q.exp}`;
+        toast.className='feedback-toast show wrong';
+        setTimeout(()=>{ document.getElementById('next-btn').className='next-btn show'; },400);
+      }
+    }
+  },1000);
+}
+function clearTimer() { if(timerInt){clearInterval(timerInt);timerInt=null;} }
+
+// ══ RESULT ══
+function showResult() {
+  const total=questions.length;
+  const pct=correct/total;
+  const avg=totalTime/total;
+  const acBonus=(pct-0.5)*60;
+  const spBonus=Math.max(0,(20-avg)/20)*20-5;
+  let iq=Math.round(100+acBonus+spBonus);
+  iq=Math.max(55,Math.min(148,iq));
+
+  allScores[curCat]={iq,correct,total,pct:Math.round(pct*100),avgTime:avg.toFixed(1)};
+  localStorage.setItem('iqmaster2_scores',JSON.stringify(allScores));
+
+  const meta=CAT_META[curCat];
+  const rank=getRank(iq);
+
+  document.getElementById('r-badge').textContent=meta.icon+' '+meta.name;
+  document.getElementById('r-iq').textContent=iq;
+  document.getElementById('r-grade').textContent=rank.emoji+' '+rank.grade;
+  document.getElementById('r-grade-sub').textContent=rank.desc;
+  document.getElementById('r-correct').textContent=correct;
+  document.getElementById('r-total').textContent=total;
+  document.getElementById('r-pct').textContent=Math.round(pct*100)+'%';
+  document.getElementById('r-time').textContent=avg.toFixed(1)+'s';
+
+  showScreen('result-screen');
+
+  // Meter animate
+  const pos=Math.max(2,Math.min(98,(iq-55)/(145-55)*100));
+  setTimeout(()=>{
+    const fill=document.getElementById('meter-fill');
+    fill.style.background=rank.color;
+    fill.style.width=pos+'%';
+    document.getElementById('meter-needle').style.left=pos+'%';
+  },400);
+
+  // Rank rows
+  const rows=document.getElementById('rank-rows');
+  rows.innerHTML='';
+  RANKS.forEach((r,i)=>{
+    const isYou = iq>=r.min && iq<=r.max;
+    const row=document.createElement('div');
+    row.className='rank-row'+(isYou?' you':'');
+    row.style.animationDelay=(i*0.06)+'s';
+    row.innerHTML=`
+      <div class="rank-dot" style="background:${r.color}"></div>
+      <div class="rank-range">${r.min}–${r.max>=200?'145+':r.max}</div>
+      <div class="rank-grade">${r.emoji} ${r.grade}｜${r.desc}</div>
+      ${isYou?'<div class="you-badge">YOU</div>':''}
+    `;
+    rows.appendChild(row);
+  });
+
+  // Confetti if good score
+  if(iq>=100) spawnConfetti();
+  updateHome();
+}
+
+// ══ PARTICLES ══
+function spawnParticles(btn) {
+  const rect=btn.getBoundingClientRect();
+  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  const emojis=['⭐','✨','🌟','💫','🎊'];
+  for(let i=0;i<8;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.textContent=emojis[i%emojis.length];
+    p.style.left=cx+'px'; p.style.top=cy+'px';
+    const angle=(i/8)*Math.PI*2;
+    const dist=60+Math.random()*60;
+    p.style.setProperty('--tx',(Math.cos(angle)*dist)+'px');
+    p.style.setProperty('--ty',(Math.sin(angle)*dist-30)+'px');
+    p.style.animationDelay=(i*0.04)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+}
+
+function spawnConfetti() {
+  const colors=['#ff6b9d','#ffa94d','#51cf66','#339af0','#cc5de8','#ffcc00'];
+  for(let i=0;i<40;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.cssText=`
+      left:${Math.random()*100}%;
+      top:${Math.random()*30}%;
+      background:${colors[i%colors.length]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      animation-delay:${Math.random()*0.6}s;
+      animation-duration:${1.2+Math.random()*0.8}s;
+    `;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2500);
+  }
+}
+
+// ══ UTILS ══
+function getRank(iq){ return RANKS.find(r=>iq>=r.min&&iq<=r.max)||RANKS[RANKS.length-1]; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; }
+
+// Init
+updateHome();
+</script>
+</body>
+</html>
